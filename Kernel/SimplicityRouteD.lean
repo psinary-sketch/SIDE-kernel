@@ -63,13 +63,15 @@ namespace SimplicityRouteD
 
 -- The topological reduction:
 -- "All zeros simple" <=> "F(t) changes sign at every zero"
+--   (b774: this equivalence holds for zeros of odd order; a zero of order three also changes sign and is not simple.)
 -- <=> "F has no non-crossing zeros"
 -- <=> "The zero set of F is discrete and sign-alternating"
 
 /-- **PLACEHOLDER — not the real statement (tautology-sweep hygiene, 2026-07-29).** Body is `True`; the
     name now carries the placeholder status. The real Route-D statement would have to say: for every t₀
     with F(t₀)=0 there is ε>0 with F(t₀−ε)·F(t₀+ε) < 0 — the IVT sign-change (non-crossing) characterization
-    of simple zeros — which is unformalized here (it needs `HasDerivAt` for ξ∘(t ↦ ½+it)). Kernel/Root.lean imports Kernel.SimplicityRouteD; no declaration cites the theorem. Faithful formalization is work-order **W-ORD-ROUTE-DE-EQUIV**. -/
+    of simple zeros — which is unformalized here (it needs `HasDerivAt` for ξ∘(t ↦ ½+it)). Kernel/Root.lean imports Kernel.SimplicityRouteD; no declaration cites the theorem. Faithful formalization is work-order **W-ORD-ROUTE-DE-EQUIV**.
+    Compiled (b774) as the implication, not the equivalence: `SIDEExplicitFormula.Crossing.LineSymmetric.routeD_of_simple` for any function with both symmetries and `SIDEExplicitFormula.Crossing.riemannXi_routeD_of_simple` at ξ, SIDE-explicit-formula SIDEExplicitFormula/Crossing.lean :425, :469 (main f1bb361f). -/
 theorem topological_equivalence_placeholder :
     True := trivial
 -- The full statement needs: for all t0, F(t0) = 0 ->

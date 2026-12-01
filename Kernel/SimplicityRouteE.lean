@@ -78,7 +78,8 @@ namespace SimplicityRouteE
     name now carries the placeholder status. The real Route-E statement would have to say: the energy
     E(t) = F(t)² + F′(t)² > 0 for all t iff every ξ-zero on the line is simple — where the positivity
     itself is the open premise (F′(t₀)=0 ⇔ ξ′(½+it₀)=0). Unformalized. Kernel/Root.lean imports Kernel.SimplicityRouteE; no declaration cites the theorem.
-    Faithful formalization is work-order **W-ORD-ROUTE-DE-EQUIV**. -/
+    Faithful formalization is work-order **W-ORD-ROUTE-DE-EQUIV**.
+    Compiled (b774) as the definition of a simple zero on the line written as a sum of two squares: `SIDEExplicitFormula.Crossing.LineSymmetric.routeE` for any function with both symmetries and `SIDEExplicitFormula.Crossing.riemannXi_routeE` at ξ, SIDE-explicit-formula SIDEExplicitFormula/Crossing.lean :403, :463 (main f1bb361f). -/
 theorem energy_positivity_equivalence_placeholder :
     True := trivial
 -- Full formalization: E(t) > 0 for all t iff all zeros simple.
