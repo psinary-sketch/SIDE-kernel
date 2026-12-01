@@ -4,6 +4,7 @@ Lean 4 formalization of the SIDE proof of the Riemann Hypothesis.
 
 **J. York Seale** — https://orcid.org/0009-0008-7993-0310
 
+**This branch, phase-1.5** (a note of 2026-12-01, b774, (R384)(4)(e)): it stands at 9792769 of 2026-04-20, an ancestor of main, and holds the kernel as it stood that day with KERNEL_PHASE_1_5_ROADMAP.md, the phase 1.5 plan, which main holds byte for byte; nothing on it is absent from main, and the work since stands on main (Kernel/DerivativeEngine.lean came to main from the branch derivative-engine at b774).
 ## Quick start
 
 ```bash
