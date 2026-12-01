@@ -158,6 +158,39 @@ jobs:
             echo "NOT RUN: the build did not complete under the hold" > out/axioms.txt
           fi
 
+      # (R384)(8), clause (P)(b), act b774: the entries of W-ORD-PRINT-TARGETS for this kernel, the statements of the act's rows in
+      # this kernel, the statement file's three and ProductFormula.product_formula_rat, each module printed from a scratch file of
+      # its own that imports that module alone (Kernel/ProductFormula_Clean.lean and Kernel/ProductFormula_Rat.lean declare three
+      # names twice in one namespace, so neither is imported beside the other). The table: a module, then the names it declares.
+      - name: Axioms of the print order's names, each module from a scratch file of its own
+        if: always()
+        run: |
+          mkdir -p out/prints
+          cat > out/prints/table.txt <<'EOF'
+          Kernel.PoissonExhaustion PoissonExhaustion.gate_e_exhaustive_derived
+          Kernel.PerpendicularCrossing PerpendicularCrossing.perpendicular_gradients PerpendicularCrossing.simplicity_from_trace_structure
+          Kernel.Layer1 techne_kernel.ExhaustiveCatalogue.covers_all
+          Bridge.OstrowskiBridge ostrowski_exhaustive
+          Bridge.LocalZeta neg_eq_neg_one_sub_iff
+          Kernel.Cascade.SieveCeiling e_difficulty_xi
+          Bridge.SIDEBridge SIDEBridge.xi_none_produces SIDEBridge.side_exclusion_bridge
+          Kernel.DerivativeEngine SIDEDerivative.exactly_c1_derives SIDEDerivative.onLine_doubleZero_iff_imDeriv_zero SIDEDerivative.no_onLine_double_iff_transversal
+          Kernel.ProductFormula_Cpow ProductFormula.adelic_norm_cpow_eq_one
+          Kernel.ProductFormula_Clean ProductFormula.product_formula_rat
+          Bridge.OnePageStatement OnePage.seven_classes OnePage.produces_offline_def OnePage.none_produce
+          EOF
+          if [ "$(cat out/build_exit.txt)" = "0" ] && ! grep -q '^STOP ' out/mem.log; then
+            while read -r mod names; do
+              [ -z "$mod" ] && continue
+              f="out/prints/$(printf '%s' "$mod" | tr '.' '_').lean"
+              printf 'import %s\n' "$mod" > "$f"
+              for n in $names; do printf '#print axioms %s\n' "$n" >> "$f"; done
+              lake env lean "$f" >> out/axioms.txt 2>&1 || true
+            done < out/prints/table.txt
+          else
+            echo "NOT RUN: the print order's names, the build did not complete under the hold" >> out/axioms.txt
+          fi
+
       - name: Upload the run's artifact
         if: always()
         uses: actions/upload-artifact@v4
