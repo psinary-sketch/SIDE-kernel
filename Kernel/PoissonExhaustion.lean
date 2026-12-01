@@ -53,7 +53,8 @@ def BalanceContradiction (sigma : Real) : Prop :=
 
     The full SIDE argument uses all seven voices from all
     seven mechanism classes, providing formation-saturating
-    coverage. But the proof only needs one. -/
+    coverage. But the proof only needs one.
+    `none_produce` reads each class's own condition, six holding at σ = 1/2 alone and the seventh a constant; the seven classes are a complete specification together. -/
 theorem gate_e_exhaustive_derived :
     ∀ sigma : Real, ¬(BalanceContradiction sigma) := by
   intro sigma h

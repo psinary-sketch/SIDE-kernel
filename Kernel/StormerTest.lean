@@ -3,10 +3,10 @@ import Mathlib.Tactic
 namespace Stormer
 
 /-- Remove all factors of p from n -/
-def divideOut (n p : Nat) : Nat :=
+def divideOutWF (n p : Nat) : Nat :=
   if h1 : p ≤ 1 then n
   else if h2 : n = 0 then 0
-  else if n % p = 0 then divideOut (n / p) p
+  else if n % p = 0 then divideOutWF (n / p) p
   else n
 termination_by n
 decreasing_by
@@ -17,7 +17,7 @@ decreasing_by
 /-- n is {2,3}-smooth -/
 def smooth23 (n : Nat) : Bool :=
   if n == 0 then false
-  else divideOut (divideOut n 2) 3 == 1
+  else divideOutWF (divideOutWF n 2) 3 == 1
 
 /-- Both n and n+1 are {2,3}-smooth -/
 def consecSmooth (n : Nat) : Bool :=
