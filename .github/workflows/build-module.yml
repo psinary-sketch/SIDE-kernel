@@ -178,6 +178,9 @@ jobs:
           Kernel.ProductFormula_Cpow ProductFormula.adelic_norm_cpow_eq_one
           Kernel.ProductFormula_Clean ProductFormula.product_formula_rat
           Bridge.OnePageStatement OnePage.seven_classes OnePage.produces_offline_def OnePage.none_produce
+          Bridge.SIDEBridgeAtZeta SIDEBridgeAtZeta.OffLineOrNonSimple SIDEBridgeAtZeta.xi_catalogue SIDEBridgeAtZeta.RHHypothesis SIDEBridgeAtZeta.SimplicityHypothesis SIDEBridgeAtZeta.xi_none_produces SIDEBridgeAtZeta.side_exclusion_bridge
+          Kernel.CouplingInterfaces CouplingInterfaces.SpectralConfig CouplingInterfaces.productFormulaInterface CouplingInterfaces.productFormulaInterface_universal CouplingInterfaces.productFormulaInterface_silent CouplingInterfaces.distributiveInterface CouplingInterfaces.distributiveInterface_action CouplingInterfaces.distributiveInterface_universal CouplingInterfaces.distributiveInterface_silent
+          Kernel.EuclidSolids Euclid.admissible Euclid.solid Euclid.admissible_le_five Euclid.admissible_iff_solid Euclid.no_sixth
           EOF
           if [ "$(cat out/build_exit.txt)" = "0" ] && ! grep -q '^STOP ' out/mem.log; then
             while read -r mod names; do
