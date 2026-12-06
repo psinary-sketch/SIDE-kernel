@@ -181,6 +181,22 @@ jobs:
           Bridge.SIDEBridgeAtZeta SIDEBridgeAtZeta.OffLineOrNonSimple SIDEBridgeAtZeta.xi_catalogue SIDEBridgeAtZeta.RHHypothesis SIDEBridgeAtZeta.SimplicityHypothesis SIDEBridgeAtZeta.xi_none_produces SIDEBridgeAtZeta.side_exclusion_bridge
           Kernel.CouplingInterfaces CouplingInterfaces.SpectralConfig CouplingInterfaces.productFormulaInterface CouplingInterfaces.productFormulaInterface_universal CouplingInterfaces.productFormulaInterface_silent CouplingInterfaces.distributiveInterface CouplingInterfaces.distributiveInterface_action CouplingInterfaces.distributiveInterface_universal CouplingInterfaces.distributiveInterface_silent
           Kernel.EuclidSolids Euclid.admissible Euclid.solid Euclid.admissible_le_five Euclid.admissible_iff_solid Euclid.no_sixth
+          Bridge.CartanBBridge CartanBridge.output_stage_exhaustiveness_proved
+          Kernel.Enumera Enumera.F12_bij Enumera.F2_gap_free Enumera.F3_stormer_1 Enumera.F3_stormer_2 Enumera.F3_stormer_3 Enumera.F3_stormer_4 Enumera.F4_norm
+          Bridge.TheBridgeComplete MechanismClass c2_exclusion produces_offline seven_classes structural_exhaustiveness_proved voice1_balance voice2_conjugation voice3_reflect_fixed voice4_S_fixed voice5_spectral_offset
+          Kernel.PerpendicularCrossing PerpendicularCrossing.proved_infrastructure
+          Kernel.ProductFormula_Clean ProductFormula.product_formula_global ProductFormula.product_formula_prime_pow
+          Bridge.SIDEBridge SIDEBridge.xi_catalogue
+          Kernel.SilenceTheorem SilenceTheorem.Instances.distinguishing_not_universal SilenceTheorem.Instances.distributive_kappa_zero SilenceTheorem.Instances.product_formula_kappa_zero SilenceTheorem.not_universal_of_kappa_positive
+          Kernel.SpectralCannon SpectralCannon.deriv_fe
+          Kernel.SpectralCannonFull SpectralCannonFull.schwarz_deriv
+          Kernel.Trivium Trivium.card_seven Trivium.stormer_bound
+          Kernel.Layer1 techne_kernel.ExhaustiveCatalogue
+          Bridge.CrossClassExclusion techne_kernel_cross_exclusion.coupling_strength_zero techne_kernel_cross_exclusion.cross_class_exclusion
+          Kernel.Voice2 techne_kernel_voice2.c2_forces_half techne_kernel_voice2.symmetries_agree_iff
+          Kernel.Voice3 techne_kernel_voice3.reflect_fixed_iff
+          Kernel.Voice5 techne_kernel_voice5.modular_forces_half
+          Kernel.Voice6 techne_kernel_voice6.self_adjoint_forces_half
           EOF
           if [ "$(cat out/build_exit.txt)" = "0" ] && ! grep -q '^STOP ' out/mem.log; then
             while read -r mod names; do
