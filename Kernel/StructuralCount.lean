@@ -118,6 +118,7 @@ theorem interface_count : (classesInStage Stage.interface).length = 0 := by deci
 
     Grounds: n1 = 2 (primitive stage count).
     Status: Proved in abstract algebra. Not yet in Mathlib. -/
+-- The count is the number of the ring's operations, by definition; no theorem of that description is cited in a paper (act b783, (R393)(4)(j)(i)).
 theorem Z_has_two_group_structures :
     Stage.count Stage.primitive = 2 := rfl
 

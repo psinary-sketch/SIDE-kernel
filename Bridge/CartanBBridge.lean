@@ -179,6 +179,7 @@ end CartanBridge
 The four formation summands now have parallel structure:
 
   n₁ = 2   |  Algebraic group classification on ℤ      |  Classical
+           n₁: the count is the number of the ring's operations, by definition; no theorem of that description is cited in a paper (act b783, (R393)(4)(j)(i)).
   n₂ = 3   |  OstrowskiBridge (re-exports Mathlib)     |  1916
   n₃ = 2   |  CartanBBridge   (this file)              |  1876–1951
   n₄ = 0   |  Conservation of Spectra (Tate)           |  1950

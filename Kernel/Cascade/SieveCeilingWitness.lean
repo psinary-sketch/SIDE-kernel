@@ -93,6 +93,7 @@ def allOnLine : Config → Prop
     by `trivial` on `True`), onLine ideal, not onLine dh. -/
 theorem dh_witness : NonInvarianceWitness iIndist allOnLine :=
   ⟨Config.ideal, Config.dh, rfl, trivial, fun h => h⟩
+-- The witness with both members compiled (the two-point control on the line, the Epstein control at discriminant -23 off it): allOnLine_separates and ceiling_of_related, SIDE-explicit-formula v0.47, Schema/ZQ/CeilingWitness.lean :41, :46 (act b783, (R393)(4)(i)).
 
 /-- The sieve ceiling fires concretely on the Davenport-Heilbronn
     example: no dark-factored (I-respecting) certificate is
