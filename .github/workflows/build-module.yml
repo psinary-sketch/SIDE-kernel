@@ -197,6 +197,7 @@ jobs:
           Kernel.Voice3 techne_kernel_voice3.reflect_fixed_iff
           Kernel.Voice5 techne_kernel_voice5.modular_forces_half
           Kernel.Voice6 techne_kernel_voice6.self_adjoint_forces_half
+          Kernel.FixedPoint techne_kernel_fixedpoint.fixed_point_div techne_kernel_fixedpoint.balance_real techne_kernel_fixedpoint.balance_theorem_of_real
           EOF
           if [ "$(cat out/build_exit.txt)" = "0" ] && ! grep -q '^STOP ' out/mem.log; then
             while read -r mod names; do
